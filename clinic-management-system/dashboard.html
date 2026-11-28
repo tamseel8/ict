@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard · Community Care Clinic</title>
+
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+</head>
+<body class="app-body" data-page="dashboard">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <div class="app-main">
+    <header class="topbar" id="topbar"></header>
+
+    <main class="app-content">
+      <!-- Stat Cards (Injected by JS) -->
+      <div class="stat-grid" id="stat-grid"></div>
+
+      <div class="dashboard-grid">
+        <!-- Today's Appointments -->
+        <div>
+          <h3 class="dashboard-section-title">Today's Appointments</h3>
+          <div class="table-wrapper">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Patient</th>
+                  <th>Doctor</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="appointments-table-body">
+                <!-- Injected by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Recent Patients -->
+        <div>
+          <h3 class="dashboard-section-title">Recently Registered Patients</h3>
+          <div class="table-wrapper">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Age</th>
+                  <th>Phone</th>
+                </tr>
+              </thead>
+              <tbody id="patients-table-body">
+                <!-- Injected by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <!-- 1. Supabase Library FIRST -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  
+  <!-- 2. Shared scripts -->
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/auth.js"></script>
+  
+  <!-- 3. Supabase Client & Data Layer -->
+  <script src="assets/js/supabase-client.js"></script>
+  <script src="assets/js/data-layer.js"></script>
+  
+  <!-- 4. UI and Page Script -->
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+
+ <!-- FIXED HERE -->
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Appointment · Community Care Clinic</title>
+
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+</head>
+<body>
+  
+  <div class="booking-page">
+    <div class="booking-card">
+      
+      <div class="booking-header">
+        <div style="font-size: 24px; margin-bottom: 8px;">✚</div>
+        <h2>Community Care Clinic</h2>
+        <p>Book your appointment online</p>
+      </div>
+
+      <div class="booking-body">
+        
+        <!-- SUCCESS MESSAGE (Hidden initially) -->
+        <div id="success-message" class="text-center" hidden>
+          <div style="font-size: 48px; color: var(--success); margin-bottom: 16px;">✓</div>
+          <h3 style="margin-bottom: 8px;">Appointment Booked!</h3>
+          <p class="text-muted" style="margin-bottom: 24px;">
+            We have reserved your spot. Please arrive 10 minutes early.
+          </p>
+          <div style="background: var(--gray-50); padding: 16px; border-radius: 8px; border: 1px dashed var(--gray-300); margin-bottom: 24px;">
+            <strong id="success-doc-name"></strong><br>
+            <span id="success-date-time"></span>
+          </div>
+          
+          <!-- UPDATED BUTTONS -->
+                   <!-- SUCCESS BUTTONS -->
+          <div style="display: flex; justify-content: center;">
+<!-- It should look like this -->
+<a href="index.html" class="btn btn-primary">Return to Home</a>
+          </div>
+        </div>
+
+        <!-- BOOKING FORM -->
+        <form id="booking-form">
+          <div id="form-error" class="alert alert-danger" hidden></div>
+
+          <!-- Patient Details -->
+          <h4 style="margin-bottom: 16px; color: var(--navy-800); font-size: 15px; text-transform: uppercase;">1. Your Details</h4>
+          
+          <div class="form-grid" style="margin-bottom: 24px;">
+            <div class="field">
+              <label for="b-name">Full Name *</label>
+              <input type="text" id="b-name" required placeholder="John Doe" />
+            </div>
+            <div class="field">
+              <label for="b-phone">Phone Number *</label>
+              <input type="tel" id="b-phone" required placeholder="555-0101" />
+            </div>
+          </div>
+
+          <!-- Appointment Details -->
+          <h4 style="margin-bottom: 16px; color: var(--navy-800); font-size: 15px; text-transform: uppercase;">2. Appointment Details</h4>
+
+          <div class="field">
+            <label for="b-doctor">Select Doctor *</label>
+            <select id="b-doctor" required>
+              <option value="">Choose a doctor...</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="b-date">Select Date *</label>
+            <input type="date" id="b-date" required />
+          </div>
+
+          <div class="field" id="time-slots-container" hidden>
+            <label>Select Time *</label>
+            <div class="time-grid" id="time-grid">
+              <!-- Time slots injected by JS -->
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="b-reason">Reason for Visit *</label>
+            <input type="text" id="b-reason" required placeholder="e.g. Checkup, Fever, Consultation" />
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block" style="margin-top: 16px;">
+            Confirm Appointment
+          </button>
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/supabase-client.js"></script>
+  <script src="assets/js/data-layer.js"></script>
+  
+  <script src="assets/js/booking.js"></script>
+</body>
+</html>

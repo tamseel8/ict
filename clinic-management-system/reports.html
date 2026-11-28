@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reports & Analytics · Community Care Clinic</title>
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+</head>
+<body class="app-body" data-page="reports">
+  
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <div class="app-main">
+    <header class="topbar" id="topbar"></header>
+
+    <main class="app-content">
+      
+      <div class="page-header">
+        <h2>Reports & Analytics</h2>
+      </div>
+
+      <!-- Summary Cards -->
+      <div class="summary-grid" id="summary-grid">
+        <!-- Injected by JS -->
+      </div>
+
+      <!-- Charts Row 1 -->
+      <div class="dashboard-grid">
+        
+        <!-- Appointment Status Chart -->
+        <div class="chart-container">
+          <h3 class="chart-title">Appointment Breakdown</h3>
+          <div class="bar-chart" id="appointment-chart">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+
+        <!-- Patient Registration Chart -->
+        <div class="chart-container">
+          <h3 class="chart-title">Patient Registrations (By Month)</h3>
+          <div class="bar-chart" id="patient-chart">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Top Doctors Table -->
+      <div class="chart-container">
+        <h3 class="chart-title">Top Performing Doctors</h3>
+        <div class="table-wrapper" style="border: none; box-shadow: none;">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Doctor Name</th>
+                <th>Specialization</th>
+                <th>Completed Appointments</th>
+              </tr>
+            </thead>
+            <tbody id="top-doctors-body">
+              <!-- Injected by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+      <!-- 1. Supabase Library FIRST -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  
+  <!-- 2. Shared scripts -->
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/auth.js"></script>
+  
+  <!-- 3. Supabase Client & Data Layer -->
+  <script src="assets/js/supabase-client.js"></script>
+  <script src="assets/js/data-layer.js"></script>
+  
+  <!-- 4. UI and Page Script -->
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/reports.js"></script> <!-- FIXED HERE -->
+
+</body>
+</html>

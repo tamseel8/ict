@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doctors & Staff · Community Care Clinic</title>
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+</head>
+<body class="app-body" data-page="staff">
+  
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <div class="app-main">
+    <header class="topbar" id="topbar"></header>
+
+    <main class="app-content">
+      
+      <div class="page-header">
+        <h2>Doctors & Staff</h2>
+        <button type="button" class="btn btn-primary" id="btn-open-modal">
+          + Add Staff Member
+        </button>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar__search">
+          <input type="text" id="search-input" placeholder="Search by name or specialization..." autocomplete="off" />
+        </div>
+        <div class="toolbar__filter">
+          <select id="role-filter">
+            <option value="">All Roles</option>
+            <option value="doctor">Doctors</option>
+            <option value="receptionist">Receptionists</option>
+            <option value="admin">Admins</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Role</th>
+              <th>Specialization</th>
+              <th>Contact</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="staff-table-body"></tbody>
+        </table>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ADD/EDIT MODAL -->
+  <div class="modal-overlay" id="staff-modal">
+    <div class="modal">
+      <div class="modal__header">
+        <h3 class="modal__title" id="modal-title">Add Staff Member</h3>
+        <button type="button" class="modal__close" id="btn-close-modal">&times;</button>
+      </div>
+      
+      <form id="staff-form">
+        <div class="modal__body">
+          <div id="form-error" class="alert alert-danger" hidden></div>
+          <input type="hidden" id="s-id" />
+          <input type="hidden" id="s-original-role" />
+
+          <div class="form-grid">
+            <div class="field field--full">
+              <label for="s-name">Full Name *</label>
+              <input type="text" id="s-name" required placeholder="e.g. Dr. Jane Doe" />
+            </div>
+
+            <div class="field">
+              <label for="s-role">Role *</label>
+              <select id="s-role" required>
+                <option value="">Select...</option>
+                <option value="doctor">Doctor</option>
+                <option value="receptionist">Receptionist</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="s-specialization">Specialization</label>
+              <input type="text" id="s-specialization" placeholder="e.g. Pediatrics" />
+            </div>
+
+            <div class="field">
+              <label for="s-phone">Phone *</label>
+              <input type="tel" id="s-phone" required placeholder="e.g. 555-0199" />
+            </div>
+
+            <div class="field">
+              <label for="s-email">Email</label>
+              <input type="email" id="s-email" placeholder="e.g. jane@clinic.example" />
+            </div>
+
+            <div class="field field--full">
+              <label for="s-availability">Availability</label>
+              <input type="text" id="s-availability" placeholder="e.g. Mon-Fri, 9am-5pm" />
+            </div>
+          </div>
+        </div>
+        
+        <div class="modal__footer">
+          <button type="button" class="btn btn-outline" id="btn-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Staff</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DELETE MODAL -->
+  <div class="modal-overlay" id="delete-modal">
+    <div class="modal">
+      <div class="modal__header">
+        <h3 class="modal__title">Delete Staff Member</h3>
+        <button type="button" class="modal__close" id="btn-close-delete">&times;</button>
+      </div>
+      <div class="modal__body">
+        <p>Are you sure you want to remove <strong id="delete-staff-name"></strong> from the system?</p>
+      </div>
+      <div class="modal__footer">
+        <button type="button" class="btn btn-outline" id="btn-cancel-delete">Cancel</button>
+        <button type="button" class="btn btn-danger" id="btn-confirm-delete">Delete</button>
+      </div>
+    </div>
+  </div>
+
+    <!-- 1. Supabase Library FIRST -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  
+  <!-- 2. Shared scripts -->
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/auth.js"></script>
+  
+  <!-- 3. Supabase Client & Data Layer -->
+  <script src="assets/js/supabase-client.js"></script>
+  <script src="assets/js/data-layer.js"></script>
+  
+  <!-- 4. UI and Page Script -->
+   <script src="assets/js/ui.js"></script>
+  <script src="assets/js/staff.js"></script> <!-- Change this line! -->
+</body>
+</html>

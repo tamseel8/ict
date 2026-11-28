@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign in · Community Care Clinic</title>
+
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+</head>
+<body>
+  <main class="auth-page">
+
+    <section class="auth-brand">
+      <div class="auth-brand__logo">
+        <span class="auth-brand__logo-mark">+</span>
+        <span>Community Care Clinic</span>
+      </div>
+
+      <div>
+        <h2 class="auth-brand__headline">Care teams, connected.</h2>
+        <p class="auth-brand__sub">
+          One place for patient records, appointments, prescriptions,
+          billing and inventory — built for community clinics.
+        </p>
+      </div>
+
+      <p class="auth-brand__foot">Educational prototype · Fictional data only</p>
+    </section>
+
+    <section class="auth-form-wrap">
+      <div class="auth-card">
+        
+        <!-- TABS -->
+        <div class="auth-tabs">
+          <button class="auth-tab is-active" data-target="staff">Staff Login</button>
+          <button class="auth-tab" data-target="patient">Patient Portal</button>
+        </div>
+
+        <!-- STAFF LOGIN SECTION -->
+        <div id="staff-section">
+          <h1>Welcome back</h1>
+          <p class="sub">Sign in to the clinic dashboard.</p>
+
+          <div id="login-alert" class="alert alert-danger" role="alert" hidden>
+            Incorrect email or password. Please try again.
+          </div>
+
+          <form id="login-form" novalidate>
+            <div class="field" id="field-email">
+              <label for="email">Email address</label>
+              <input type="email" id="email" placeholder="you@clinic.example" />
+            </div>
+            <div class="field" id="field-password">
+              <label for="password">Password</label>
+              <input type="password" id="password" placeholder="••••••••" />
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block">Sign in</button>
+          </form>
+
+          <!-- ADDED BACK: DEMO ACCOUNTS -->
+          <div class="auth-demo">
+            <h4>Demo accounts</h4>
+            <p>
+              <strong>Admin:</strong> tamseelasif8@gmail.com / admin123<br />
+              <strong>Receptionist:</strong> front.desk@clinic.example / desk123<br />
+              <strong>Doctor:</strong> dr.adeyemi@clinic.example / doctor123
+            </p>
+          </div>
+        </div>
+
+        <!-- PATIENT LOGIN SECTION (Hidden by default) -->
+        <div id="patient-section" class="hidden">
+          <h1>Patient Portal</h1>
+          <p class="sub">Enter your phone number to access your records.</p>
+
+          <div id="patient-alert" class="alert alert-danger" hidden></div>
+
+          <div class="field">
+            <label for="p-phone-login">Phone Number</label>
+            <input type="tel" id="p-phone-login" placeholder="e.g. 555-0101" />
+          </div>
+          
+          <button id="btn-patient-continue" class="btn btn-primary btn-lg btn-block">Continue</button>
+
+          <!-- Registration fields (Hidden until phone lookup fails) -->
+          <div id="patient-register-fields" class="hidden" style="margin-top: 24px; border-top: 1px solid var(--gray-200); padding-top: 24px;">
+            <p class="text-muted" style="margin-bottom: 16px; font-size: 14px;">We couldn't find that number. Please register below.</p>
+            
+            <div class="field">
+              <label for="p-reg-name">Full Name *</label>
+              <input type="text" id="p-reg-name" placeholder="John Doe" />
+            </div>
+            
+            <div class="form-grid">
+              <div class="field">
+                <label for="p-reg-age">Age</label>
+                <input type="number" id="p-reg-age" placeholder="e.g. 30" />
+              </div>
+              <div class="field">
+                <label for="p-reg-gender">Gender</label>
+                <select id="p-reg-gender">
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="p-reg-address">Home Address</label>
+              <input type="text" id="p-reg-address" placeholder="Optional" />
+            </div>
+
+            <button id="btn-patient-register" class="btn btn-primary btn-lg btn-block">Register & Login</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/supabase-client.js"></script>
+  <script src="assets/js/data-layer.js"></script>
+  <script src="assets/js/login.js"></script>
+</body>
+</html>

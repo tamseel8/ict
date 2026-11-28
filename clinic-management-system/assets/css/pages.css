@@ -1,0 +1,282 @@
+/* =========================================================
+   pages.css — Page-specific overrides
+   ========================================================= */
+
+/* ---------- Dashboard Grid ---------- */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+}
+@media (max-width: 1024px) {
+  .dashboard-grid { grid-template-columns: 1fr; }
+}
+
+.dashboard-section-title {
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  color: var(--navy-800);
+  margin-bottom: var(--space-3);
+}
+
+/* ---------- Page Header (Used on all module pages) ---------- */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-6);
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+.page-header h2 { margin: 0; }
+
+/* ---------- Toolbar (Search & Filters) ---------- */
+.toolbar {
+  display: flex;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  flex-wrap: wrap;
+}
+.toolbar__search {
+  flex: 1;
+  min-width: 250px;
+}
+.toolbar__search input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius-md);
+  font-size: var(--fs-sm);
+}
+.toolbar__search input:focus {
+  outline: none;
+  border-color: var(--teal-600);
+  box-shadow: 0 0 0 3px var(--teal-100);
+}
+.toolbar__filter select {
+  padding: 10px 14px;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius-md);
+  font-size: var(--fs-sm);
+  background: var(--white);
+  min-width: 150px;
+  cursor: pointer;
+}
+.toolbar__filter select:focus {
+  outline: none;
+  border-color: var(--teal-600);
+}
+/* ---------- Form Grid (for side-by-side inputs in modals) ---------- */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+.form-grid .field--full {
+  grid-column: 1 / -1; /* Spans across both columns */
+}
+/* ---------- Reports & Analytics ---------- */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+.summary-card {
+  background: var(--white);
+  padding: var(--space-4);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+.summary-card h4 {
+  font-size: var(--fs-sm);
+  color: var(--gray-500);
+  margin-bottom: var(--space-2);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.summary-card .value {
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  color: var(--teal-600);
+}
+
+.chart-container {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: var(--space-6);
+}
+.chart-title {
+  font-size: var(--fs-lg);
+  color: var(--navy-800);
+  margin-bottom: var(--space-5);
+  font-weight: 600;
+  border-bottom: 1px solid var(--gray-100);
+  padding-bottom: var(--space-3);
+}
+
+/* Pure CSS Bar Chart */
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  height: 250px;
+  padding-top: 20px;
+  gap: var(--space-4);
+}
+.bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  height: 100%;
+  justify-content: flex-end;
+}
+.bar {
+  width: 100%;
+  max-width: 60px;
+  background: var(--teal-500);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  transition: height 0.5s ease-out;
+  position: relative;
+  min-height: 2px; /* So 0 values still show a tiny sliver */
+}
+.bar:hover {
+  background: var(--teal-600);
+}
+.bar-label {
+  margin-top: var(--space-2);
+  font-size: var(--fs-xs);
+  color: var(--gray-600);
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+}
+.bar-value {
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--navy-800);
+}
+
+/* Color variations for bars */
+.bar--success { background: var(--success); }
+.bar--warning { background: var(--warning); }
+.bar--danger { background: var(--danger); }
+/* ---------- Public Booking Page ---------- */
+.booking-page {
+  min-height: 100vh;
+  background: var(--bg-body);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+}
+.booking-card {
+  background: var(--white);
+  width: 100%;
+  max-width: 600px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.booking-header {
+  background: linear-gradient(135deg, var(--navy-800) 0%, var(--navy-900) 100%);
+  color: var(--white);
+  padding: var(--space-8) var(--space-6);
+  text-align: center;
+}
+.booking-header h2 { color: var(--white); margin-bottom: var(--space-2); }
+.booking-header p { color: var(--gray-300); font-size: var(--fs-sm); }
+.booking-body { padding: var(--space-8) var(--space-6); }
+
+/* Time Slot Grid */
+.time-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+.time-slot {
+  padding: 8px;
+  text-align: center;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius-md);
+  font-size: var(--fs-sm);
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--white);
+}
+.time-slot:hover:not(.disabled) { border-color: var(--teal-500); background: var(--teal-100); }
+.time-slot.selected {
+  background: var(--teal-600);
+  color: var(--white);
+  border-color: var(--teal-600);
+}
+.time-slot.disabled {
+  background: var(--gray-100);
+  color: var(--gray-400);
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+/* ---------- Auth Tabs ---------- */
+.auth-tabs {
+  display: flex;
+  background: var(--gray-100);
+  border-radius: var(--radius-md);
+  padding: 4px;
+  margin-bottom: var(--space-6);
+}
+.auth-tab {
+  flex: 1;
+  text-align: center;
+  padding: 10px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--gray-500);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.auth-tab.is-active {
+  background: var(--white);
+  color: var(--navy-800);
+  box-shadow: var(--shadow-sm);
+}
+/* ---------- Chat Bubbles ---------- */
+.chat-bubble {
+  max-width: 75%;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+  position: relative;
+  word-wrap: break-word;
+}
+.chat-bubble--sent {
+  align-self: flex-end;
+  background: var(--teal-600);
+  color: var(--white);
+  border-bottom-right-radius: 4px;
+}
+.chat-bubble--received {
+  align-self: flex-start;
+  background: var(--white);
+  color: var(--gray-800);
+  border: 1px solid var(--gray-200);
+  border-bottom-left-radius: 4px;
+}
+.chat-time {
+  display: block;
+  font-size: 10px;
+  margin-top: 4px;
+  opacity: 0.7;
+}

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Health · Community Care Clinic</title>
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+</head>
+<body style="background: var(--bg-body);">
+  
+  <header class="topbar" style="padding: 0 24px; justify-content: space-between; position: static;">
+    <div style="display:flex; align-items:center; gap:12px;">
+      <div class="sidebar__logo" style="width:32px; height:32px; font-size:16px;">+</div>
+      <h1 class="topbar__title" style="font-size: 18px;">Patient Portal</h1>
+    </div>
+    <button class="btn btn-outline btn-sm" onclick="logout()">Sign Out</button>
+  </header>
+
+  <main class="app-content" style="max-width: 900px; margin: 40px auto;">
+    
+    <div class="card card-body" style="margin-bottom: 24px;">
+      <h2 style="margin-bottom: 8px;">Welcome back, <span id="patient-name"></span>!</h2>
+      <p class="text-muted">Here are your upcoming appointments and health records.</p>
+    </div>
+
+    <div class="card card-body">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <h3 style="margin: 0;">My Appointments</h3>
+        <a href="book.html" class="btn btn-primary btn-sm">+ Book New Appointment</a>
+      </div>
+
+      <div class="table-wrapper" style="border: 1px solid var(--gray-200); box-shadow: none;">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Date & Time</th>
+              <th>Doctor</th>
+              <th>Reason</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="my-appointments-body">
+            <tr><td colspan="4" class="text-center text-muted">Loading your appointments...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card card-body" style="margin-top: 24px;">
+      <h3 style="margin-bottom: 16px;">My Medical Records</h3>
+      <div class="table-wrapper" style="border: 1px solid var(--gray-200); box-shadow: none;">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Doctor</th>
+              <th>Diagnosis</th>
+              <th>Prescription</th>
+            </tr>
+          </thead>
+          <tbody id="my-records-body">
+            <tr><td colspan="4" class="text-center text-muted">Loading your medical records...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+        <!-- CHAT SECTION -->
+    <div class="card card-body" style="margin-top: 24px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <h3 style="margin: 0;">Messages</h3>
+        <select id="chat-doctor-select" class="form-select" style="width: 250px; padding: 8px; border-radius: 6px; border: 1px solid var(--gray-300);">
+          <option value="">Select a doctor to chat...</option>
+        </select>
+      </div>
+
+      <!-- Chat Window -->
+      <div id="chat-window" style="display: none;">
+        <div id="chat-messages" style="height: 300px; overflow-y: auto; background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: var(--radius-md); padding: 16px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 8px;">
+          <!-- Messages injected here -->
+        </div>
+        <form id="chat-form" style="display: flex; gap: 8px;">
+          <input type="text" id="chat-input" required placeholder="Type your message here..." style="flex: 1; padding: 12px; border: 1px solid var(--gray-300); border-radius: var(--radius-md);" />
+          <button type="submit" class="btn btn-primary">Send</button>
+        </form>
+      </div>
+      
+      <div id="chat-empty-state" class="text-center text-muted" style="padding: 32px;">
+        Select a doctor from the dropdown above to view your conversation.
+      </div>
+    </div>
+
+  </main>
+
+  <!-- 1. Supabase Library -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  
+  <!-- 2. Shared & Auth -->
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/auth.js"></script>
+  
+  <!-- 3. Data Layer -->
+  <script src="assets/js/supabase-client.js"></script>
+  <script src="assets/js/data-layer.js"></script>
+  
+  <!-- 4. Page Script -->
+  <script src="assets/js/patient-portal.js"></script>
+</body>
+</html>
